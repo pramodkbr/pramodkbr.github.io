@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects, publications } from '../data/profile';
+import { url } from '../data/url';
+const pubById = Object.fromEntries(publications.map((p) => [p.id, p]));
+---
+<Base title="Selected Research Projects" current="research">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Selected research projects</p>
+      <h1>Four projects, from question to structure</h1>
+      <p class="lead">Each project shows the scientific question, what I did myself, what came out of it, and why it matters to an R&amp;D team.</p>
+      <nav class="tags" aria-label="Projects" style="margin-top:1.2rem">
+        {projects.map((p) => <li><a href={`#${p.slug}`} style="text-decoration:none">{p.title}</a></li>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {projects.map((p) => (
+      <article class="project" id={p.slug}>
+        <aside>
+          <b>Where</b>{p.where}
+          <b>When</b>{p.years}
+          <b>My role</b>{p.role}
+          <ul class="tags">{p.skills.map((s) => <li>{s}</li>)}</ul>
+        </aside>
+        <div>
+          <h2>{p.title}</h2>
+          <p>{p.question}</p>
+          <h3>Approach</h3>
+          <ul>{p.approach.map((x) => <li>{x}</li>)}</ul>
+          <h3>Outcome</h3>
+          <ul>{p.outcome.map((x) => <li>{x}</li>)}</ul>
+          <div class="callout"><b>Why it matters for R&amp;D</b><p style="margin:.3rem 0 0">{p.relevance}</p></div>
+          <div class="links" style="margin-top:1rem">
+            {p.refs.map((r) => pubById[r] && <a href={`https://doi.org/${pubById[r].doi}`}>{pubById[r].venue.replace(/\s[\d(].*$/, '')} {pubById[r].year} ↗</a>)}
+            <a href={url('publications')}>All publications →</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

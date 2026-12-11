@@ -1,0 +1,88 @@
+---
+// Hand-drawn schematic structural illustrations (SVG, no external images).
+interface Props { variant: 'channel' | 'membrane' | 'transcription' | 'transport' | 'crystal'; class?: string }
+const { variant, class: cls } = Astro.props;
+const rad = (d: number) => (d * Math.PI) / 180;
+const pt = (r: number, a: number, c = 260) => [c + r * Math.cos(rad(a - 90)), c + r * Math.sin(rad(a - 90))];
+
+// Channel top view: 5 subunits x 4 TM helices, lipids around.
+const subunits = [0, 1, 2, 3, 4].map((k) => {
+  const a = k * 72;
+  const helices = [
+    { n: 'M2', p: pt(52, a) },
+    { n: 'M1', p: pt(98, a - 17) },
+    { n: 'M3', p: pt(102, a + 15) },
+    { n: 'M4', p: pt(146, a + 6) },
+  ];
+  return { a, helices };
+});
+const lipids = Array.from({ length: 30 }, (_, i) => {
+  const a = i * 12 + 3;
+  return { p: pt(212, a), q: pt(238, a) };
+});
+const boundLipids = [40, 112, 184, 256, 328].map((a) => ({ p: pt(168, a), q: pt(196, a) }));
+const f = (n: number) => n.toFixed(1);
+---
+{variant === 'channel' && (
+  <svg viewBox="0 0 520 520" role="img" aria-labelledby="art-t" class={cls}>
+    <title id="art-t">Schematic top view of a pentameric ligand-gated ion channel in a lipid membrane</title>
+    <circle cx="260" cy="260" r="250" fill="none" stroke="#7fb2ec" stroke-opacity=".18" stroke-dasharray="2 6" />
+    {lipids.map((l) => (
+      <g opacity=".55">
+        <line x1={f(l.p[0])} y1={f(l.p[1])} x2={f(l.q[0])} y2={f(l.q[1])} stroke="#b9cde6" stroke-width="2" />
+        <circle cx={f(l.p[0])} cy={f(l.p[1])} r="6" fill="none" stroke="#b9cde6" stroke-width="1.5" />
+      </g>
+    ))}
+    {subunits.map((s, k) => (
+      <g>
+        <polygon points={s.helices.map((h) => h.p.map(f).join(',')).join(' ')} fill="#eaf2fc" fill-opacity=".09" stroke="#eaf2fc" stroke-opacity=".09" stroke-width="46" stroke-linejoin="round" />
+        {s.helices.map((h) => (
+          <g>
+            <circle cx={f(h.p[0])} cy={f(h.p[1])} r="17" fill={h.n === 'M2' ? '#7fb2ec' : '#0f2f5c'} stroke="#eaf2fc" stroke-width="2" />
+            <circle cx={f(h.p[0])} cy={f(h.p[1])} r="8" fill="none" stroke={h.n === 'M2' ? '#0f2f5c' : '#eaf2fc'} stroke-opacity=".6" stroke-width="1.5" />
+          </g>
+        ))}
+      </g>
+    ))}
+    {boundLipids.map((l) => (
+      <g>
+        <line x1={f(l.p[0])} y1={f(l.p[1])} x2={f(l.q[0])} y2={f(l.q[1])} stroke="#7fb2ec" stroke-width="3" />
+        <circle cx={f(l.p[0])} cy={f(l.p[1])} r="7" fill="#7fb2ec" />
+      </g>
+    ))}
+    <circle cx="260" cy="260" r="20" fill="none" stroke="#eaf2fc" stroke-dasharray="3 4" />
+    <g font-family="Inter Variable, Inter, sans-serif" font-size="13" fill="#eaf2fc" stroke="#0f2f5c" stroke-width="5" paint-order="stroke">
+      <line x1="270" y1="100" x2="120" y2="34" stroke="#eaf2fc" stroke-opacity=".55" stroke-width="1" />
+      <text x="16" y="30">one subunit: M1–M4 helices</text>
+      <line x1="376" y1="124" x2="440" y2="40" stroke="#eaf2fc" stroke-opacity=".55" stroke-width="1" />
+      <text x="504" y="30" text-anchor="end">bound lipid</text>
+      <text x="260" y="264" text-anchor="middle" font-size="11">pore</text>
+    </g>
+  </svg>
+)}
+{variant === 'membrane' && (
+  <svg viewBox="0 0 64 64" aria-hidden="true" class={cls}>
+    {[0, 1, 2, 3, 4].map((k) => { const [x, y] = [32 + 17 * Math.cos(rad(k * 72 - 90)), 32 + 17 * Math.sin(rad(k * 72 - 90))]; return <circle cx={f(x)} cy={f(y)} r="9" fill="none" stroke="currentColor" stroke-width="2.2" />; })}
+    <circle cx="32" cy="32" r="3" fill="currentColor" />
+  </svg>
+)}
+{variant === 'transcription' && (
+  <svg viewBox="0 0 64 64" aria-hidden="true" class={cls}>
+    <path d="M8 14 C 24 14, 40 50, 56 50" fill="none" stroke="currentColor" stroke-width="2.4" />
+    <path d="M8 50 C 24 50, 40 14, 56 14" fill="none" stroke="currentColor" stroke-width="2.4" />
+    {[14, 20, 44, 50].map((x) => <line x1={x} y1="22" x2={x} y2="42" stroke="currentColor" stroke-width="1.6" opacity=".6" />)}
+    <ellipse cx="32" cy="32" rx="9" ry="7" fill="currentColor" opacity=".9" />
+  </svg>
+)}
+{variant === 'transport' && (
+  <svg viewBox="0 0 64 64" aria-hidden="true" class={cls}>
+    {Array.from({ length: 8 }, (_, i) => { const a = 200 + i * 20; const [x, y] = [32 + 22 * Math.cos(rad(a)), 36 + 22 * Math.sin(rad(a))]; return <rect x={f(x - 3)} y={f(y - 8)} width="6" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2" transform={`rotate(${a + 90} ${f(x)} ${f(y)})`} />; })}
+    <circle cx="32" cy="38" r="6" fill="currentColor" />
+  </svg>
+)}
+{variant === 'crystal' && (
+  <svg viewBox="0 0 64 64" aria-hidden="true" class={cls}>
+    <path d="M32 6 L54 20 L54 44 L32 58 L10 44 L10 20 Z" fill="none" stroke="currentColor" stroke-width="2.2" />
+    <path d="M32 6 L32 32 L54 44 M32 32 L10 44" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".6" />
+  </svg>
+)}

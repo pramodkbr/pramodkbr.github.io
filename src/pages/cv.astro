@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, experience, education, publications, honors, capabilityTiers } from '../data/profile';
+const core = capabilityTiers[0].items;
+const bold = (a: string) => a.replace(/Kumar P(?=,|$)/, '<b>Kumar P</b>');
+---
+<Base title="CV" current="cv">
+  <section class="page-head">
+    <div class="wrap cv">
+      <div class="row" style="align-items:end">
+        <div>
+          <h1 style="margin-bottom:.15em">{person.name}</h1>
+          <p class="role" style="font-family:var(--serif);color:var(--blue);font-size:1.25rem;margin:0">{person.role}</p>
+        </div>
+        <div class="btns no-print" style="margin:0">
+          <button class="btn primary" id="print">Save as PDF</button>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:.8rem">{person.email}{person.phone && ` · ${person.phone}`} · {person.location} · {person.workAuth}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap cv">
+      <h2>Summary</h2>
+      <p>{person.summary}</p>
+
+      <h2>Core capabilities</h2>
+      <ul>{core.map((c) => <li><b>{c.group}:</b> {c.list}</li>)}</ul>
+      <p class="small muted">Hands-on: BLI, ITC, EMSA, CD; NAMD, VMD. Collaborative: membrane MD (Tajkhorshid group), industry drug-discovery collaboration (Treeline Biosciences), NIH grant writing.</p>
+
+      <h2>Experience</h2>
+      {experience.map((e) => (
+        <div class="entry">
+          <div class="row"><b>{e.role}, {e.org}</b><span class="muted">{e.years}</span></div>
+          <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      ))}
+
+      <h2>Education</h2>
+      {education.map((e) => <div class="row"><span><b>{e.degree}</b>, {e.org}</span><span class="muted">{e.years}</span></div>)}
+
+      <h2>Selected publications</h2>
+      <ol>
+        {publications.map((p) => (
+          <li><span set:html={bold(p.authors)} />. {p.title}. <i>{p.venue}</i> ({p.year}). doi:{p.doi}{p.pdb && `. PDB ${p.pdb.join(', ')}`}{p.status && ` — ${p.status}`}</li>
+        ))}
+      </ol>
+
+      <h2>Honors</h2>
+      <ul>{honors.map((h) => <li>{h}</li>)}</ul>
+      <p class="small muted no-print" style="margin-top:2rem">Role-specific versions of this CV are available on request.</p>
+    </div>
+  </section>
+  <script is:inline>
+    { const b = document.getElementById('print'); b.addEventListener('click', () => { try { window.print(); } catch (e) {} }); }
+  </script>
+</Base>

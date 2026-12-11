@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import { areas, directions } from '../data/profile';
+import { url } from '../data/url';
+---
+<Base title="Scientific Expertise" current="expertise">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Scientific expertise</p>
+      <h1>Structural biology of signaling proteins and their partners</h1>
+      <p class="lead">My work spans three connected systems: lipid-regulated membrane receptors, transcription-factor assemblies, and the nuclear-transport machinery that links them in cytokine signaling.</p>
+    </div>
+  </section>
+
+  {areas.map((a, i) => (
+    <section class={`section ${i % 2 ? 'soft' : ''}`} id={a.id}>
+      <div class="wrap project" style="border:0;padding:0">
+        <aside><Art variant={a.id as any} class="icon" /><ul class="tags">{a.methods.map((m) => <li>{m}</li>)}</ul></aside>
+        <div>
+          <h2>{a.title}</h2>
+          <p>{a.body}</p>
+          <div class="callout">
+            <b>Relevance to industrial R&amp;D</b>
+            <p style="margin:.3rem 0 0">{a.industry}</p>
+          </div>
+          <p style="margin-top:1.2rem"><a href={url(`research#${a.project}`)}>Read the project →</a></p>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      <h2>{directions.title}</h2>
+      <p class="muted small">{directions.note}</p>
+      <ul>{directions.items.map((d) => <li>{d}</li>)}</ul>
+    </div>
+  </section>
+</Base>

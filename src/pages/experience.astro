@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { experience } from '../data/profile';
+---
+<Base title="Professional Experience" current="experience">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Professional experience</p>
+      <h1>Fifteen years across five research institutions</h1>
+      <p class="lead">From Ph.D. crystallography to cryo-EM, membrane proteins and an industry drug-discovery collaboration.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap" style="max-width:900px">
+      <ol class="timeline">
+        {experience.map((e) => (
+          <li>
+            <div class="when">{e.years} · {e.place}</div>
+            <h3>{e.role}</h3>
+            <div class="org">{e.org}</div>
+            <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>

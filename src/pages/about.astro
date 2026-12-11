@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, education } from '../data/profile';
+import { url, asset } from '../data/url';
+---
+<Base title="About" current="about">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h1>A protein scientist who follows the target to the right method</h1>
+      <p class="lead">Structural biology and protein science are my core. Cryo-EM, crystallography and computation are tools I choose between based on what the protein needs.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start">
+      <div style="max-width:68ch;grid-column:span 2" class="about-text">
+        <p>I am a Scientist III at the University of Alabama at Birmingham, working with the University of Nottingham on how cytokine-activated STAT1 is carried into the nucleus. My training began in X-ray crystallography at IIT Roorkee, where I solved structures of proteins and protein–ligand complexes and collected data at the ESRF synchrotron. At Purdue I crystallized a bacterial two-component signaling complex and set up data collection at the Advanced Photon Source.</p>
+        <p>At the University of Illinois Urbana-Champaign I moved into single-particle cryo-EM and membrane proteins. I built nanodisc and detergent-free polymer workflows for a pentameric ligand-gated ion channel and showed how specific lipids shape its structure and function, published as two first-author PNAS papers. Working with a computational biophysics group there, I learned to read structures alongside molecular dynamics.</p>
+        <p>At Cold Spring Harbor Laboratory I produced and reconstituted transcription-factor assemblies and led structural studies within a drug-discovery collaboration with Treeline Biosciences. That was my first sustained experience of how structural work feeds an industry program's decisions.</p>
+        <p>Across these roles the common thread is the same: understanding how signaling proteins recognize their partners, at the level of structure. I bring that rigor, plus practical protein production for difficult targets, to teams that need structural answers they can act on.</p>
+        <h2 style="margin-top:2rem">How I work</h2>
+        <ul>
+          <li><b>Sample first.</b> Most structure projects succeed or fail at the protein. I invest in constructs, expression and biochemical quality control before data collection.</li>
+          <li><b>Evidence over models.</b> I use AI predictions and simulations to generate hypotheses, then test them against experimental maps.</li>
+          <li><b>Clear about scope.</b> I separate what I do independently from what I have done with collaborators. See <a href={url('capabilities')}>Capabilities</a>.</li>
+          <li><b>Teaching as part of the job.</b> I mentor junior scientists in cryo-EM, protein production and AI-assisted analysis, and taught biochemistry at SUNY Old Westbury.</li>
+        </ul>
+      </div>
+      <aside>
+        <img src={asset('pramod-kumar.jpg')} alt="Portrait of Pramod Kumar" width="320" height="330" style="border-radius:12px;width:100%;max-width:320px;height:auto;object-fit:cover" />
+        <h3 style="margin-top:1.5rem">Education</h3>
+        {education.map((e) => <p><b>{e.degree}</b><br /><span class="muted">{e.org}, {e.years}</span></p>)}
+        <h3>At a glance</h3>
+        <p class="muted">{person.location}<br />{person.workAuth}</p>
+        <div class="btns"><a class="btn primary" href={url('cv')}>CV</a><a class="btn" href={url('contact')}>Contact</a></div>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  @media (max-width: 700px) { .about-text { grid-column: auto !important; } }
+</style>

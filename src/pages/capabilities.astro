@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { capabilityTiers } from '../data/profile';
+---
+<Base title="Technical Capabilities" current="capabilities">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Technical capabilities</p>
+      <h1>What I can do, and at what level</h1>
+      <p class="lead">Grouped by how independently I work with each method, so a hiring team can see exactly where I can contribute from day one and where I would be building.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap">
+      {capabilityTiers.map((t, i) => (
+        <div class="tier">
+          <div>
+            <div class="meter" aria-hidden="true">{[0, 1, 2, 3].map((k) => <i class={k < 4 - i ? 'on' : ''} />)}</div>
+            <h2>{t.level}</h2>
+            <p class="muted">{t.meaning}</p>
+          </div>
+          <dl class="skills">
+            {t.items.map((x) => <><dt>{x.group}</dt><dd>{x.list}</dd></>)}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

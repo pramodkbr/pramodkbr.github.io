@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import { person, highlights, areas, strengths, experience } from '../data/profile';
+import { url, asset } from '../data/url';
+---
+<Base current="">
+  <section class="hero">
+    <div class="hero-text reveal">
+      <p class="kicker">{person.current}</p>
+      <h1>{person.name}</h1>
+      <p class="role">{person.role}</p>
+      <p class="lead">{person.summary}</p>
+      <div class="btns">
+        <a class="btn primary" href={url('cv')}>View CV</a>
+        <a class="btn" href={url('research')}>Selected research</a>
+        <a class="btn" href={url('contact')}>Contact</a>
+      </div>
+      <ul class="facts">
+        <li>{person.location}</li>
+        <li>{person.workAuth}</li>
+      </ul>
+    </div>
+    <figure class="hero-art" style="margin:0">
+      <Art variant="channel" />
+      <img class="hero-photo" src={asset('pramod-kumar.jpg')} alt="Portrait of Pramod Kumar" width="104" height="104" />
+      <figcaption>Schematic: a pentameric ligand-gated ion channel seen from above, five subunits around a central pore (pore-lining M2 helices in light blue), with lipids bound at the membrane interface.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="stats">
+        {highlights.map((h) => <div class="stat"><b>{h.value}</b><span>{h.label}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Scientific focus</p>
+          <h2>Three connected areas of protein science</h2>
+        </div>
+        <a href={url('expertise')}>All expertise →</a>
+      </div>
+      <div class="grid g3">
+        {areas.map((a) => (
+          <article class="card">
+            <Art variant={a.id as any} class="icon" />
+            <h3>{a.title}</h3>
+            <p class="muted">{a.short}</p>
+            <ul class="tags">{a.methods.map((m) => <li>{m}</li>)}</ul>
+            <a class="more" href={url(`research#${a.project}`)}>See the project →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">For R&amp;D teams</p>
+          <h2>What I bring to a protein science group</h2>
+        </div>
+        <a href={url('capabilities')}>Capabilities by level →</a>
+      </div>
+      <div class="grid g4">
+        {strengths.map((s) => (
+          <div>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Career path</p>
+          <h2>From crystallography to integrative structural biology</h2>
+        </div>
+        <a href={url('experience')}>Full experience →</a>
+      </div>
+      <ol class="timeline">
+        {experience.map((e) => (
+          <li>
+            <div class="when">{e.years}</div>
+            <h3>{e.role}</h3>
+            <div class="org">{e.org}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap">
+      <h2>Hiring for Scientist or Senior Scientist roles in protein science?</h2>
+      <p>I'm open to Scientist, Scientist III, Senior Scientist and suitable Staff Scientist roles in biotechnology, pharmaceutical and R&amp;D organizations.</p>
+      <div class="btns">
+        <a class="btn primary" href={url('cv')}>Read the CV</a>
+        <a class="btn" href={url('publications')}>Publications</a>
+        <a class="btn" href={url('contact')}>Get in touch</a>
+      </div>
+    </div>
+  </section>
+</Base>

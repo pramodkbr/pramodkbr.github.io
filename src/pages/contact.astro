@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { person } from '../data/profile';
+import { url, asset } from '../data/url';
+const rows = [
+  { k: 'Email', v: person.email, href: `mailto:${person.email}` },
+  person.phone && { k: 'Phone', v: person.phone, href: `tel:${person.phone.replace(/[^+\d]/g, '')}` },
+  person.linkedin && { k: 'LinkedIn', v: person.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: person.linkedin },
+  { k: 'Publications', v: 'NCBI bibliography', href: person.bibliography },
+  { k: 'Academic site', v: 'sites.google.com/view/kumarpramod', href: person.academicSite },
+].filter(Boolean) as { k: string; v: string; href: string }[];
+---
+<Base title="Contact" current="contact">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h1>Let's talk about your protein science team</h1>
+      <p class="lead">I'm open to {person.targetRoles.slice(0, -1).join(', ')} and suitable {person.targetRoles.at(-1)} roles in biotechnology, pharmaceutical, biopharmaceutical and scientific R&amp;D organizations.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start">
+      <dl class="skills" style="grid-template-columns:minmax(0,140px) minmax(0,1fr)">
+        {rows.map((r) => <><dt>{r.k}</dt><dd><a href={r.href}>{r.v}</a></dd></>)}
+        <dt>Location</dt><dd>{person.location}</dd>
+        <dt>Work status</dt><dd>{person.workAuth}</dd>
+      </dl>
+      <div class="card" style="flex-direction:row;gap:20px;align-items:center">
+        <img src={asset('pramod-kumar.jpg')} alt="Portrait of Pramod Kumar" width="96" height="96" style="width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none" />
+        <div>
+          <b>{person.name}</b>
+          <p class="muted small" style="margin:.2rem 0 .6rem">{person.current}</p>
+          <a href={url('cv')}>View CV →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

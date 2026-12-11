@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import { nav, person } from '../data/profile';
+import { url } from '../data/url';
+
+interface Props { title?: string; description?: string; current?: string }
+const { title, description = person.summary, current = '' } = Astro.props;
+const fullTitle = title ? `${title} | ${person.name}` : `${person.name} | ${person.role}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="claude:search" content="Professional ePortfolio of a structural biologist and protein scientist, with pages for expertise, research projects, publications, technical capabilities, experience, CV and contact. White editorial design with deep blue accents and schematic protein-structure illustrations. Also known as an online resume or scientific portfolio." />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4f91'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='16' fill='white' text-anchor='middle'%3EPK%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={url('')}>Pramod Kumar<span>, Ph.D.</span></a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Main">
+          {nav.map((n) => (
+            <a href={url(n.href)} aria-current={n.href === current ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {person.name} · {person.role}</span>
+        <span><a href={`mailto:${person.email}`}>{person.email}</a>{person.linkedin && <> · <a href={person.linkedin}>LinkedIn</a></>}</span>
+      </div>
+    </footer>
+    <script is:inline>
+      {
+        const b = document.getElementById('menu-btn');
+        const n = document.getElementById('site-nav');
+        b.addEventListener('click', () => {
+          const open = n.classList.toggle('open');
+          b.setAttribute('aria-expanded', String(open));
+        });
+      }
+    </script>
+  </body>
+</html>

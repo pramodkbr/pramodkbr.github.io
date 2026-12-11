@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications, person } from '../data/profile';
+const bold = (a: string) => a.replace(/Kumar P(?=,|$)/, '<b>Kumar P</b>');
+---
+<Base title="Publications" current="publications">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Publications</p>
+      <h1>Selected peer-reviewed work</h1>
+      <p class="lead">Key papers and preprints, with links to the article and to deposited structures in the Protein Data Bank. My name is in bold.</p>
+      <div class="links"><a href={person.bibliography}>Full bibliography on NCBI ↗</a></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap" style="max-width:900px">
+      <ol class="pubs">
+        {publications.map((p) => (
+          <li>
+            <div class="yr">{p.year}</div>
+            <div>
+              <div class="t">{p.title}</div>
+              <div class="a" set:html={bold(p.authors)} />
+              <div class="v">{p.firstAuthor && <span class="badge">First author</span>}{p.venue}</div>
+              {p.status && <div class="small" style="color:var(--blue);margin-top:.2rem">{p.status}</div>}
+              <p class="s muted">{p.summary}</p>
+              <div class="links">
+                <a href={`https://doi.org/${p.doi}`}>doi:{p.doi} ↗</a>
+                {p.pdb?.map((id) => <a href={`https://www.rcsb.org/structure/${id}`}>PDB {id} ↗</a>)}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
